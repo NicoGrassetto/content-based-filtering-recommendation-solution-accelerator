@@ -1,5 +1,5 @@
-# Job Search Engine Solution Accelerator
-
+# Content-Based Filtering Recommendation Solution Accelerator
+Job matching, real estate user-offer, 
 <h2>
   <img src=".github/assets/solution-overview.png" alt="" width="28" height="28" align="left">
   Solution Overview
