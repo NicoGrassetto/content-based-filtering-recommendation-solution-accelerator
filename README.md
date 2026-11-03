@@ -1,5 +1,9 @@
 # Content-Based Filtering Recommendation Solution Accelerator
 Job matching, real estate user-offer, 
+
+online learning-to-rank system
+
+Keep the job embeddings stable for candidate retrieval, then learn a personalized scoring layer from clicks, applications, dismissals, and impressions.
 <h2>
   <img src=".github/assets/solution-overview.png" alt="" width="28" height="28" align="left">
   Solution Overview
