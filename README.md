@@ -11,6 +11,14 @@ Keep the job embeddings stable for candidate retrieval, then learn a personalize
 
 ### Solution architecture
 
+Open the editable [job recommendation architecture diagram](docs/job-recommendation-architecture.drawio)
+in draw.io / diagrams.net. It uses provider-neutral names for the online
+recommendation flow, asynchronous ingestion pipeline, and supporting infrastructure.
+The hybrid search / vector index and container image registry are the only services
+currently provisioned by `infra/main.bicep`; dashed components and connections show
+the proposed design, not working integrations. Search indexes and the recommendation
+pipeline still need implementation.
+
 <h2>
   <img src=".github/assets/get-started.png" alt="" width="28" height="28" align="left">
   Get started

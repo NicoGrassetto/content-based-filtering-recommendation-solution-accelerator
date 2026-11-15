@@ -1,0 +1,150 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="job-recommendation" name="Job recommendation architecture">
+    <mxGraphModel dx="1800" dy="1240" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Job recommendation engine | Infrastructure architecture" style="text;html=1;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="25" width="1720" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Provider-neutral target design grounded in the repository. Only the hybrid search service and container registry are provisioned by the current template." style="text;html=1;align=left;fontSize=15;fontColor=#42526E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1720" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="online-lane" value="ONLINE RECOMMENDATIONS" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;fillColor=#EAF2FF;swimlaneFillColor=#F7FAFF;strokeColor=#B3C7E6;fontColor=#17365D;fontStyle=1;fontSize=16;container=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="1720" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="ai-lane" value="SHARED AI SERVICES" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;fillColor=#F0E9FA;swimlaneFillColor=#FBF8FF;strokeColor=#C6B3DE;fontColor=#513477;fontStyle=1;fontSize=16;container=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="440" width="970" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="ingestion-lane" value="ASYNCHRONOUS INGESTION AND INDEXING" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;fillColor=#E6F3EB;swimlaneFillColor=#F6FBF8;strokeColor=#AACDB9;fontColor=#24563B;fontStyle=1;fontSize=16;container=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="650" width="1720" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops-lane" value="PLATFORM SERVICES" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;fillColor=#F0F1F4;swimlaneFillColor=#FAFBFC;strokeColor=#B7BDC8;fontColor=#344563;fontStyle=1;fontSize=16;container=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="950" width="1720" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;Client application&lt;/b&gt;&lt;br&gt;Job seekers / recruiters&lt;br&gt;Search criteria and profile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7897C1;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="230" width="210" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b&gt;API gateway&lt;/b&gt;&lt;br&gt;Authentication, routing&lt;br&gt;Rate limiting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7897C1;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="230" width="210" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;Serverless container&lt;/b&gt;&lt;br&gt;Recommendation API&lt;br&gt;Profile lookup + result assembly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7897C1;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="230" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="search" value="&lt;b&gt;Hybrid search / vector index&lt;/b&gt;&lt;br&gt;Keyword + vector retrieval&lt;br&gt;Filters + semantic ranking&lt;br&gt;&lt;font color=&quot;#186641&quot;&gt;Service provisioned; indexes pending&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F3E8;strokeColor=#258252;strokeWidth=3;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="215" width="290" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="database" value="&lt;b&gt;Relational database&lt;/b&gt;&lt;br&gt;Jobs, candidate profiles&lt;br&gt;Preferences and metadata&lt;br&gt;System of record" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#7897C1;dashed=1;fontSize=15;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="215" width="250" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="embeddings" value="&lt;b&gt;Embedding model endpoint&lt;/b&gt;&lt;br&gt;Profile / query vectors&lt;br&gt;Job / document vectors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="505" width="300" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="extraction" value="&lt;b&gt;Document extraction service&lt;/b&gt;&lt;br&gt;Resume parsing and structured fields&lt;br&gt;Skills, experience and qualifications" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9673A6;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="505" width="350" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="sources" value="&lt;b&gt;Job / profile producers&lt;/b&gt;&lt;br&gt;Feeds and resume uploads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6A9E7F;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="745" width="210" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="objects" value="&lt;b&gt;Object storage&lt;/b&gt;&lt;br&gt;Raw resumes / source files" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#6A9E7F;dashed=1;fontSize=15;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="360" y="745" width="210" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="queue" value="&lt;b&gt;Message queue&lt;/b&gt;&lt;br&gt;Ingestion tasks&lt;br&gt;Retries / dead-letter handling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6A9E7F;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="745" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker" value="&lt;b&gt;Serverless container worker&lt;/b&gt;&lt;br&gt;Read, parse, normalize, embed&lt;br&gt;Persist records + update indexes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6A9E7F;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="745" width="290" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="ingestion-note" value="Tasks reference stored files.&lt;br&gt;The worker reads object storage;&lt;br&gt;queue publication requires wiring.&lt;br&gt;&lt;br&gt;Record / index synchronization&lt;br&gt;and delete handling are proposed." style="text;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#42526E;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="725" width="270" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="registry" value="&lt;b&gt;Container image registry&lt;/b&gt;&lt;br&gt;Provisioned; images / pull permissions pending" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F3E8;strokeColor=#258252;strokeWidth=3;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1010" width="410" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="registry-note" value="Proposed runtime dependency:&lt;br&gt;API and worker pull versioned container images." style="text;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#42526E;" vertex="1" parent="1">
+          <mxGeometry x="510" y="1010" width="360" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="monitoring" value="&lt;b&gt;Observability&lt;/b&gt;&lt;br&gt;Application telemetry + centralized logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8793A5;dashed=1;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1010" width="350" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="monitoring-note" value="Proposed telemetry from the gateway,&lt;br&gt;API, worker and managed services.&lt;br&gt;Use workload identities + scoped access." style="text;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#42526E;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1010" width="370" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="LEGEND: Thick green border = resource provisioned by current infrastructure template. Dashed border = proposed component. Dashed arrow = proposed call / data flow (not currently wired).&lt;br&gt;Arrows show request or data direction; call responses are implicit. Search is a derived retrieval index, not the system of record. API routes currently return 501; no working recommendation pipeline exists yet." style="text;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#42526E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1140" width="1720" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="client-gateway" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#5276A5;fontSize=13;" edge="1" parent="1" source="client" target="gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="gateway-api" value="Request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#5276A5;fontSize=13;" edge="1" parent="1" source="gateway" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="api-search" value="Retrieve + rank" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#5276A5;fontSize=13;" edge="1" parent="1" source="api" target="search">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="api-database" value="Read / write jobs and profiles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#5276A5;fontSize=13;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="api" target="database">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="195"/>
+              <mxPoint x="1595" y="195"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-embeddings" value="Embed profile / query" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#9673A6;fontSize=13;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="api" target="embeddings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="548"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sources-objects" value="Upload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#518569;fontSize=13;" edge="1" parent="1" source="sources" target="objects">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="objects-queue" value="Enqueue file reference" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#518569;fontSize=12;labelBackgroundColor=#F6FBF8;" edge="1" parent="1" source="objects" target="queue">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="queue-worker" value="Consume task" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#518569;fontSize=13;" edge="1" parent="1" source="queue" target="worker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker-objects" value="Read source file" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#518569;fontSize=13;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="worker" target="objects">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1205" y="885"/>
+              <mxPoint x="465" y="885"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-embeddings" value="Generate vectors" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#9673A6;fontSize=13;exitX=0.2;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="worker" target="embeddings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1118" y="690"/>
+              <mxPoint x="1000" y="690"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-extraction" value="Extract document fields" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#9673A6;fontSize=13;exitX=1;exitY=0.25;entryX=0.5;entryY=1;" edge="1" parent="1" source="worker" target="extraction">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="770"/>
+              <mxPoint x="1380" y="680"/>
+              <mxPoint x="1525" y="680"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-search" value="Upsert / delete index entries" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#518569;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="worker" target="search">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker-database" value="Persist normalized records" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#518569;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="worker" target="database">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1292" y="640"/>
+              <mxPoint x="1735" y="640"/>
+              <mxPoint x="1735" y="380"/>
+              <mxPoint x="1595" y="380"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
