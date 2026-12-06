@@ -26,6 +26,30 @@ and the recommendation pipeline still need implementation.
 </h2>
 
 
+### React frontend
+
+The `frontend/` folder contains a standalone React and TypeScript
+recommendation interface styled after the reference, using the system font
+stack. It includes three tabs sharing the same master-detail layout with
+domain-specific fields and filters: **Jobs**, **Shop** (fashion/clothes), and
+**Cart** (supermarket groceries).
+Listings, products, and match explanations are mocked; no backend or Azure
+services are required. Search, filters, and item selection work locally per tab.
+State resets when the page reloads.
+
+With Node.js 22 or later installed:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm test` for the focused interaction
+tests, `npm run build` to create `frontend/dist/`, and `npm run preview` to preview
+the production build. On narrow screens, select a listing to open its details and
+use **Back to jobs** to return to the results.
+
 ### Azure Container Registry infrastructure
 
 The registry defaults to the **Standard** tier with public network access enabled.
