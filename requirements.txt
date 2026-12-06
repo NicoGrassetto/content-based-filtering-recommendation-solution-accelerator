@@ -1,1 +1,5 @@
 fastapi[standard]
+# Required only after enabling the commented Search setup/API/recommendation code:
+# azure-identity
+# azure-storage-blob
+# azure-search-documents
