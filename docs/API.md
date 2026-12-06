@@ -1,8 +1,8 @@
 # Recommendation API
 
-This document describes the proposed generic recommendation API, not currently
-implemented endpoints. Users receive recommendations; items are anything
-recommendable, such as jobs, properties, courses, or products.
+The FastAPI implementation runs locally without a database or Azure services.
+Users and items are stored in memory and reset when the app restarts. Items can
+be anything recommendable, such as jobs, properties, courses, or products.
 
 All routes below use `/api/v1` as the common prefix.
 
