@@ -24,13 +24,39 @@ design, not working integrations. The new document-ingestion path is
 **Blob Storage -> Search indexer -> Content Understanding -> embeddings -> chunk index**,
 without Service Bus or a custom OCR worker. Service Bus is retained unchanged for
 other future workflows. Search configuration, uploads, and candidate retrieval are
-fully commented out by request; the live API still returns 501.
+fully commented out by request; the `/jobs` and `/profiles` routes still return
+501, while the local in-memory `/api/v1` endpoints are documented in
+[docs/API.md](docs/API.md).
 
 <h2>
   <img src=".github/assets/get-started.png" alt="" width="28" height="28" align="left">
   Get started
 </h2>
 
+
+### React frontend
+
+The `frontend/` folder contains a standalone React and TypeScript
+recommendation interface styled after the reference, using the system font
+stack. It includes three tabs sharing the same master-detail layout with
+domain-specific fields and filters: **Jobs**, **Shop** (fashion/clothes), and
+**Cart** (supermarket groceries).
+Listings, products, and match explanations are mocked; no backend or Azure
+services are required. Search, filters, and item selection work locally per tab.
+State resets when the page reloads.
+
+With Node.js 22 or later installed:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm test` for the focused interaction
+tests, `npm run build` to create `frontend/dist/`, and `npm run preview` to preview
+the production build. On narrow screens, select a listing to open its details and
+use **Back to jobs** to return to the results.
 
 ### Azure Content Understanding infrastructure
 
