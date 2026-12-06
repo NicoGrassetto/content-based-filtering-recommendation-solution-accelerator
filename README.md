@@ -34,6 +34,13 @@ fully commented out by request; the `/jobs` and `/profiles` routes still return
 </h2>
 
 
+### Demo job data
+
+Historical LinkedIn job-posting data is stored under `data/` (`postings.csv`,
+`jobs/`, `companies/`, and `mappings/`), with `data/postings.csv` tracked via
+Git LFS. See [data/README.md](data/README.md) for provenance, licensing, and
+checkout details. This data is not yet connected to the mocked frontend or API.
+
 ### React frontend
 
 The `frontend/` folder contains a standalone React and TypeScript
@@ -140,8 +147,10 @@ disabled because [Search native soft-delete detection](https://learn.microsoft.c
 does not support it. The commented data source includes deletion detection from
 its first run. The indexer must process deleted blobs before retention expires;
 monitor outages and do not delete the whole container to remove individual items.
-Local `infra/data/jobs` and `infra/data/items` remain local folders, not uploaded
-content or additional Azure containers.
+The LinkedIn dataset under `data/` is stored in the repository (with
+`data/postings.csv` tracked via Git LFS), not uploaded content or additional
+Azure containers. It replaces the old `infra/data/jobs` and `infra/data/items`
+demo folders.
 
 `infra/modules/foundry.bicep` references the existing shared account and defines:
 
